@@ -60,6 +60,10 @@ Keep internal data keys stable (for example `energy`, `signalsSent`, and `remain
 - PeerJS 1.5.5 over WebRTC DataChannels.
 - MediaPipe Tasks Vision Object Detector, loaded only after the camera is started. The model runs locally and only the number of detected people is exposed to the game UI.
 
+## Development checks
+
+Run `npm run check` to parse-check all JavaScript modules. GitHub Actions also validates the JSON configuration and required project files on pushes and pull requests.
+
 ## GitHub Pages
 
 The included workflow deploys the repository root using GitHub Actions. In **Settings → Pages**, set **Source** to **GitHub Actions**. The site is publicly accessible, so do not add private keys, tokens, or personal information to this repository.
