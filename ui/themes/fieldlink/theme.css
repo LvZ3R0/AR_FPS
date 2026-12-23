@@ -101,3 +101,52 @@ h1 em{font-style:normal;color:var(--accent)}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 
 .signal-flash{animation:signal-flash .45s ease-out}@keyframes signal-flash{0%{color:var(--accent);transform:translateX(3px)}100%{color:var(--muted);transform:translateX(0)}}
+
+/* Landscape-first game presentation */
+.game-actions{display:flex;align-items:center;gap:18px}
+.fullscreen-button{padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel-2);color:var(--text);font-size:11px;font-weight:700;cursor:pointer}
+.fullscreen-button:hover{border-color:var(--accent);color:var(--accent)}
+.signal-console{position:absolute;z-index:3;left:50%;bottom:12px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;min-width:230px;padding:8px 14px 8px 8px;border:1px solid #a8d9d033;border-radius:13px;background:#111c22e8;box-shadow:0 8px 28px #0008;backdrop-filter:blur(10px);pointer-events:none}
+.signal-console-art{width:72px;height:48px;object-fit:contain;flex:0 0 auto}
+.signal-console-copy{display:flex;flex-direction:column;gap:5px;min-width:0}
+.signal-console-copy span{color:#9fb6b9;font:9px "DM Mono",monospace;letter-spacing:.1em}
+.signal-console-copy strong{color:var(--accent);font:600 11px "DM Mono",monospace;letter-spacing:.04em}
+.signal-console-indicator{display:flex;gap:4px;margin-left:auto}
+.signal-console-indicator span{width:4px;height:16px;border-radius:4px;background:var(--accent);opacity:.35}
+.signal-console-indicator span:nth-child(2){height:23px;opacity:.8}
+.signal-console-indicator span:nth-child(3){height:12px;opacity:.55}
+.orientation-overlay{display:none}
+body.is-game-screen{overflow:hidden;overscroll-behavior:none}
+body.is-game-screen .app-shell{width:100%;max-width:none;height:100svh;min-height:0;margin:0;padding:env(safe-area-inset-top) max(14px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(14px,env(safe-area-inset-left));display:flex;flex-direction:column}
+body.is-game-screen .site-header,body.is-game-screen .site-footer{display:none}
+body.is-game-screen .game-screen{width:100%;height:100%;min-height:0;flex:1;padding:10px 0 9px;display:flex;flex-direction:column;overflow:hidden}
+body.is-game-screen .game-topbar{flex:0 0 auto;margin:0 0 9px}
+body.is-game-screen .camera-stage{height:auto;min-height:0;max-height:none;flex:1;overflow:hidden;border-radius:12px}
+body.is-game-screen .game-lower-grid{flex:0 0 126px;min-height:126px;grid-template-columns:minmax(0,1.1fr) minmax(220px,.9fr);gap:10px;margin-top:9px}
+body.is-game-screen .game-lower-grid .panel{padding:12px 14px;overflow:hidden}
+body.is-game-screen .game-lower-grid .panel-heading{margin-bottom:8px}
+body.is-game-screen .signal-panel .player-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+body.is-game-screen .signal-panel .player-card{padding:7px 8px;gap:7px}
+body.is-game-screen .signal-panel .player-mark{width:24px;height:24px;flex-basis:24px;font-size:10px}
+body.is-game-screen .signal-panel .player-subtitle{display:none}
+body.is-game-screen .signal-panel .signal-button{padding:6px 8px;font-size:9px}
+body.is-game-screen .signal-panel .helper-text{display:none}
+body.is-game-screen .energy-panel .section-index{margin-bottom:7px}
+body.is-game-screen .energy-panel .signal-feedback{min-height:0;margin:8px 0;font-size:10px}
+body.is-game-screen .energy-panel .button{min-height:34px;padding:0 10px;font-size:10px}
+@media (orientation:portrait){
+  body.is-game-screen .orientation-overlay{position:fixed;z-index:1000;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:28px;background:#0d171d;color:var(--text);text-align:center}
+  .orientation-phone{width:128px;height:88px;color:var(--accent);animation:rotate-phone 1.8s ease-in-out infinite alternate}
+  .orientation-overlay strong{font-size:21px;letter-spacing:-.04em}
+  .orientation-overlay p{margin:0;color:var(--muted);font-size:13px}
+  .orientation-overlay span{margin-top:8px;color:var(--dim);font-size:11px}
+}
+@media (orientation:landscape) and (max-height:520px){
+  body.is-game-screen .game-topbar>div:first-child>strong{font-size:13px}
+  body.is-game-screen .timer-block strong{font-size:21px}
+  body.is-game-screen .game-lower-grid{flex-basis:110px;min-height:110px}
+  body.is-game-screen .signal-console{bottom:8px;min-width:200px;padding:5px 10px 5px 5px}
+  body.is-game-screen .signal-console-art{width:58px;height:38px}
+}
+@keyframes rotate-phone{from{transform:rotate(0deg)}to{transform:rotate(90deg)}}
+@media (display-mode:standalone){body.is-game-screen .app-shell{padding-top:env(safe-area-inset-top)}}
