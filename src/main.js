@@ -49,6 +49,8 @@ function exitGameDisplayMode() {
 function status(kind) {
   const key = kind === "online" ? "status.online" : kind === "connecting" ? "status.connecting" : kind === "error" ? "status.error" : "status.offline";
   setConnectionStatus(kind, t(key));
+  const deviceKey = kind === "online" ? "game.deviceReady" : kind === "connecting" ? "game.deviceConnecting" : "game.deviceOffline";
+  if ($("deviceStatus") && texts) $("deviceStatus").textContent = t(deviceKey);
 }
 function setCameraStatus(kind) {
   const key = ({
@@ -129,11 +131,12 @@ const multiplayer = createMultiplayer({
   onState: handleState,
   onSignal: event => {
     setMessage($("signalFeedback"), t("game.signalReceived", { name: event.from?.name || t("player.guest") }));
+    if ($("deviceStatus")) $("deviceStatus").textContent = t("game.deviceIncoming");
     $("signalFeedback").classList.remove("signal-flash");
     void $("signalFeedback").offsetWidth;
     $("signalFeedback").classList.add("signal-flash");
   },
-  onSignalSent: targetName => setMessage($("signalFeedback"), t("game.signalSent") + (targetName ? ` · ${targetName}` : ""))
+  onSignalSent: targetName => { setMessage($("signalFeedback"), t("game.signalSent") + (targetName ? ` · ${targetName}` : "")); if ($("deviceStatus")) $("deviceStatus").textContent = t("game.deviceTransmitted"); }
 });
 
 function handleState(snapshot) {
