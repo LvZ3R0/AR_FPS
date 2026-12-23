@@ -4,6 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#101820">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="FIELDLINK">
+  <link rel="manifest" href="manifest.webmanifest">
   <meta name="description" content="FIELDLINK — 카메라 기반 AR 멀티플레이 신호 게임">
   <title>FIELDLINK</title>
   <link rel="icon" href="assets/icons/fieldlink-mark.svg" type="image/svg+xml">
@@ -79,7 +83,10 @@
     <section class="screen game-screen" data-screen="game" hidden>
       <div class="game-topbar">
         <div><p class="eyebrow" data-i18n="game.kicker">FIELD / LIVE SESSION</p><strong data-i18n="game.title">신호 교환 경기</strong></div>
-        <div class="timer-block"><span data-i18n="game.remaining">남은 시간</span><strong id="matchTimer">01:00</strong></div>
+        <div class="game-actions">
+          <button id="enterFullscreen" class="fullscreen-button" data-i18n="fullscreen.enter">화면 확장</button>
+          <div class="timer-block"><span data-i18n="game.remaining">남은 시간</span><strong id="matchTimer">01:00</strong></div>
+        </div>
       </div>
       <section class="camera-stage">
         <video id="gameVideo" data-camera autoplay muted playsinline></video>
@@ -88,6 +95,24 @@
           <div class="stage-bottom"><span data-i18n="detection.people">주변 사람</span><strong id="gamePersonCount">—</strong></div>
         </div>
         <div class="camera-stage-placeholder" id="gameCameraPlaceholder" data-i18n="camera.unavailable">카메라 화면을 사용할 수 없습니다.</div>
+        <div class="signal-console" aria-label="Signal terminal">
+          <img src="assets/images/signal-terminal.svg" alt="" class="signal-console-art">
+          <div class="signal-console-copy">
+            <span data-i18n="game.deviceTitle">FIELD SIGNAL TERMINAL</span>
+            <strong id="deviceStatus" data-i18n="game.deviceReady">LINK READY</strong>
+          </div>
+          <div class="signal-console-indicator"><span></span><span></span><span></span></div>
+        </div>
+      <div class="orientation-overlay" role="status" aria-live="polite">
+          <svg class="orientation-phone" viewBox="0 0 140 96" aria-hidden="true">
+            <rect x="48" y="5" width="44" height="86" rx="9" fill="none" stroke="currentColor" stroke-width="3"/>
+            <path d="M63 13h14M66 82h8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M24 48a46 46 0 0 1 19-36M24 48l-1-16m1 16 15-5M116 48a46 46 0 0 1-19 36m19-36 1 16m-1-16-15 5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <strong data-i18n="orientation.title">화면을 가로로 돌려주세요</strong>
+          <p data-i18n="orientation.description">FIELDLINK 게임은 가로 화면으로 플레이합니다.</p>
+          <span data-i18n="orientation.hint">기기의 자동 회전 설정을 확인하세요.</span>
+        </div>
       </section>
       <div class="game-lower-grid">
         <section class="panel signal-panel">
