@@ -83,7 +83,11 @@
     "sentCount": "보낸 신호",
     "receivedCount": "받은 신호",
     "deviceTitle": "FIELD SIGNAL TERMINAL",
-    "deviceReady": "LINK READY"
+    "deviceReady": "LINK READY",
+    "deviceOffline": "STANDBY",
+    "deviceConnecting": "CONNECTING",
+    "deviceIncoming": "SIGNAL RECEIVED",
+    "deviceTransmitted": "SIGNAL SENT"
   },
   "result": {
     "kicker": "SESSION COMPLETE",
