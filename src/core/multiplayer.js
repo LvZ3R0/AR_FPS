@@ -1,6 +1,6 @@
 const PEER_CDN = "https://esm.sh/peerjs@1.5.5";
 export function createMultiplayer(callbacks = {}) {
-  let PeerClass = null;
+  let PeerClass = callbacks.PeerClass || null;
   let peer = null;
   let host = false;
   let roomCode = "";
@@ -46,7 +46,7 @@ export function createMultiplayer(callbacks = {}) {
   }
   function startClock() {
     stopClock();
-    clockHandle = window.setInterval(() => {
+    clockHandle = globalThis.setInterval(() => {
       if (!running || Date.now() < endAt) return;
       running = false;
       stopClock();
@@ -100,7 +100,7 @@ export function createMultiplayer(callbacks = {}) {
         return;
       }
       if (packet.type === "signal-request") {
-        acceptSignal(connection.peer, String(packet.targetId || ""));
+        deliverSignal(connection.peer, String(packet.targetId || ""));
       }
     });
     connection.on("error", error => callbacks.onError?.(error));
@@ -213,7 +213,7 @@ export function createMultiplayer(callbacks = {}) {
           callbacks.onError?.(error);
           if (!settled) { settled = true; reject(error); }
         });
-        window.setTimeout(() => {
+        globalThis.setTimeout(() => {
           if (!settled) {
             settled = true;
             reject(new Error("ROOM_TIMEOUT"));
