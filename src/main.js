@@ -16,6 +16,36 @@ let energyTimer = 0;
 
 function t(key, variables = {}) { return getText(texts, key, variables); }
 function setMessage(element, message) { if (element) element.textContent = message; }
+async function enterGameDisplayMode() {
+  let fullscreenEntered = false;
+  if (document.fullscreenElement) {
+    fullscreenEntered = true;
+  } else if (document.documentElement.requestFullscreen) {
+    try {
+      await document.documentElement.requestFullscreen({ navigationUI: "hide" });
+      fullscreenEntered = Boolean(document.fullscreenElement);
+    } catch (error) {
+      console.info("Fullscreen request was not available:", error);
+    }
+  }
+  if (screen.orientation?.lock) {
+    try { await screen.orientation.lock("landscape"); }
+    catch (error) { console.info("Orientation lock unavailable:", error); }
+  }
+  const standalone = window.navigator.standalone === true ||
+    window.matchMedia?.("(display-mode: standalone)").matches;
+  if (!fullscreenEntered && !standalone) {
+    setMessage($("signalFeedback"), t("fullscreen.iosHint"));
+  } else {
+    setMessage($("signalFeedback"), t("fullscreen.enabled"));
+  }
+}
+function exitGameDisplayMode() {
+  try { screen.orientation?.unlock?.(); } catch {}
+  if (document.fullscreenElement && document.exitFullscreen) {
+    document.exitFullscreen().catch(() => {});
+  }
+}
 function status(kind) {
   const key = kind === "online" ? "status.online" : kind === "connecting" ? "status.connecting" : kind === "error" ? "status.error" : "status.offline";
   setConnectionStatus(kind, t(key));
@@ -220,6 +250,7 @@ async function joinRoom() {
   }
 }
 async function leaveToLobby() {
+  exitGameDisplayMode();
   stopEnergyTicker();
   detector.stop();
   camera.stop();
@@ -274,6 +305,7 @@ async function boot() {
       }
     });
     $("startMatch").addEventListener("click", () => multiplayer.startMatch(config.game.match.durationSeconds));
+    $("enterFullscreen").addEventListener("click", enterGameDisplayMode);
     $("leaveWaiting").addEventListener("click", leaveToLobby);
     $("returnLobby").addEventListener("click", leaveToLobby);
     $("playAgain").addEventListener("click", resumeWaiting);
