@@ -45,4 +45,4 @@ jobs:
           test -f src/core/multiplayer.js
           test -f src/camera/person-detection.js
           test -f ui/themes/fieldlink/theme.css
-          test -f assets/icons/fieldlink-mark.svg
+          test -f assets/icons/fieldlink-mark.svg\n          test -f assets/images/sensor-calibration.svg
