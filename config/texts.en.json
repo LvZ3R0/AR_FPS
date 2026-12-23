@@ -30,7 +30,7 @@
     "signalHint": "Choose a player to send a signal. Camera subjects are not linked to online identities.",
     "statusLabel": "PLAYER SYSTEM", "energy": "Sync energy", "ready": "Ready to exchange signals.",
     "sendSignal": "Send signal", "signalSent": "Signal sent.", "signalReceived": "Signal received from {name}.",
-    "selfTarget": "You cannot signal yourself.", "backToRoom": "Back to room",
+    "selfTarget": "You cannot signal yourself.", "backToRoom": "Back to room", "leaveSession": "Leave session",
     "sentCount": "Sent", "receivedCount": "Received"
   },
   "result": { "kicker": "SESSION COMPLETE", "title": "Session complete", "description": "Signal exchange record for this round.", "again": "Back to room", "signals": "{count} signals" },
