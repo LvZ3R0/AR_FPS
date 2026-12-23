@@ -1,4 +1,5 @@
 const PEER_CDN = "https://esm.sh/peerjs@1.5.5";
+
 export function createMultiplayer(callbacks = {}) {
   let PeerClass = callbacks.PeerClass || null;
   let peer = null;
@@ -6,6 +7,7 @@ export function createMultiplayer(callbacks = {}) {
   let roomCode = "";
   let playerId = "";
   let playerName = "";
+  let loadout = { equipment: "pulse", ability: "surge" };
   let maxPlayers = 4;
   let players = new Map();
   let connections = new Map();
@@ -13,20 +15,29 @@ export function createMultiplayer(callbacks = {}) {
   let running = false;
   let endAt = 0;
   let clockHandle = 0;
+  let heartbeatHandle = 0;
   let signalCooldowns = new Map();
+  let rttMs = null;
 
   const safeName = value => String(value || "PLAYER").trim().slice(0, 16) || "PLAYER";
+  const safeLoadout = value => ({
+    equipment: String(value?.equipment || "pulse").slice(0, 24),
+    ability: String(value?.ability || "surge").slice(0, 24)
+  });
   const snapshot = () => ({
-    type: "snapshot",
-    roomCode,
-    running,
-    endAt,
+    type: "snapshot", roomCode, running, endAt,
     players: [...players.values()].map(player => ({ ...player })),
     maxPlayers
   });
-  const emitPlayers = () => callbacks.onPlayers?.([...players.values()].map(player => ({ ...player })), {
-    host, roomCode, playerId, maxPlayers
+  const emitDiagnostics = (state = "online") => callbacks.onDiagnostics?.({
+    state, rttMs, peers: host ? connections.size : (hostConnection?.open ? 1 : 0), host
   });
+  const emitPlayers = () => {
+    callbacks.onPlayers?.([...players.values()].map(player => ({ ...player })), {
+      host, roomCode, playerId, maxPlayers
+    });
+    emitDiagnostics(host ? (connections.size ? "online" : "waiting") : (hostConnection?.open ? "online" : "offline"));
+  };
   const emitState = () => callbacks.onState?.(snapshot());
   const send = (connection, packet) => {
     if (connection?.open) {
@@ -43,6 +54,18 @@ export function createMultiplayer(callbacks = {}) {
   function stopClock() {
     if (clockHandle) clearInterval(clockHandle);
     clockHandle = 0;
+  }
+  function stopHeartbeat() {
+    if (heartbeatHandle) globalThis.clearInterval(heartbeatHandle);
+    heartbeatHandle = 0;
+  }
+  function startHeartbeat() {
+    stopHeartbeat();
+    heartbeatHandle = globalThis.setInterval(() => {
+      if (!send(hostConnection, { type: "ping", sentAt: Date.now() })) {
+        emitDiagnostics("offline");
+      }
+    }, 2500);
   }
   function startClock() {
     stopClock();
@@ -75,6 +98,10 @@ export function createMultiplayer(callbacks = {}) {
   function addHostConnection(connection) {
     connection.on("data", packet => {
       if (!packet || typeof packet !== "object") return;
+      if (packet.type === "ping") {
+        send(connection, { type: "pong", sentAt: Number(packet.sentAt) || Date.now() });
+        return;
+      }
       if (packet.type === "hello") {
         const id = connection.peer;
         if (!players.has(id) && players.size >= maxPlayers) {
@@ -83,8 +110,10 @@ export function createMultiplayer(callbacks = {}) {
           return;
         }
         if (!players.has(id)) {
+          const remoteLoadout = safeLoadout(packet.loadout);
           players.set(id, {
             id, name: safeName(packet.name), role: "player",
+            equipment: remoteLoadout.equipment, ability: remoteLoadout.ability,
             signalsSent: 0, signalsReceived: 0
           });
           connections.set(id, connection);
@@ -123,10 +152,11 @@ export function createMultiplayer(callbacks = {}) {
     };
     if (targetId === playerId) callbacks.onSignal?.(event);
     else send(connections.get(targetId), event);
-    if (fromId !== playerId) send(connections.get(fromId), {
-      type: "signal-confirmed", targetName: target.name
-    });
-    else callbacks.onSignalSent?.(target.name);
+    if (fromId !== playerId) {
+      send(connections.get(fromId), { type: "signal-confirmed", targetName: target.name });
+    } else {
+      callbacks.onSignalSent?.(target.name);
+    }
     broadcast();
     return true;
   }
@@ -141,14 +171,21 @@ export function createMultiplayer(callbacks = {}) {
   function addGuestConnection(connection) {
     hostConnection = connection;
     connection.on("open", () => {
-      send(connection, { type: "hello", name: playerName });
+      send(connection, { type: "hello", name: playerName, loadout });
       callbacks.onStatus?.("online");
+      emitDiagnostics("online");
+      startHeartbeat();
     });
     connection.on("data", packet => {
       if (!packet || typeof packet !== "object") return;
       if (packet.type === "snapshot") applyRemoteSnapshot(packet);
       if (packet.type === "signal-incoming") callbacks.onSignal?.(packet);
       if (packet.type === "signal-confirmed") callbacks.onSignalSent?.(packet.targetName);
+      if (packet.type === "pong") {
+        const sentAt = Number(packet.sentAt);
+        rttMs = Number.isFinite(sentAt) ? Math.max(0, Date.now() - sentAt) : null;
+        emitDiagnostics("online");
+      }
       if (packet.type === "room-error" && packet.code === "full") {
         callbacks.onError?.(new Error("ROOM_FULL"));
         connection.close();
@@ -156,14 +193,18 @@ export function createMultiplayer(callbacks = {}) {
       if (packet.type === "room-closed") callbacks.onClosed?.();
     });
     connection.on("close", () => {
+      stopHeartbeat();
       callbacks.onStatus?.("offline");
+      emitDiagnostics("offline");
       callbacks.onClosed?.();
     });
     connection.on("error", error => callbacks.onError?.(error));
   }
+
   async function createRoom(name, options = {}) {
     await leave();
     playerName = safeName(name);
+    loadout = safeLoadout(options.loadout);
     maxPlayers = Number(options.maxPlayers || 4);
     host = true;
     roomCode = makeRoomCode(Number(options.codeLength || 6));
@@ -175,6 +216,7 @@ export function createMultiplayer(callbacks = {}) {
       peer.on("open", () => {
         players.set(playerId, {
           id: playerId, name: playerName, role: "host",
+          equipment: loadout.equipment, ability: loadout.ability,
           signalsSent: 0, signalsReceived: 0
         });
         callbacks.onStatus?.("online");
@@ -189,12 +231,17 @@ export function createMultiplayer(callbacks = {}) {
         callbacks.onError?.(error);
         if (!settled) { settled = true; reject(error); }
       });
-      peer.on("disconnected", () => callbacks.onStatus?.("offline"));
+      peer.on("disconnected", () => {
+        callbacks.onStatus?.("offline");
+        emitDiagnostics("offline");
+      });
     });
   }
-  async function joinRoom(code, name) {
+
+  async function joinRoom(code, name, selectedLoadout = {}) {
     await leave();
     playerName = safeName(name);
+    loadout = safeLoadout(selectedLoadout);
     roomCode = String(code || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
     if (roomCode.length !== 6) throw new Error("INVALID_ROOM_CODE");
     host = false;
@@ -225,8 +272,10 @@ export function createMultiplayer(callbacks = {}) {
         callbacks.onError?.(error);
         if (!settled) { settled = true; reject(error); }
       });
+      peer.on("disconnected", () => callbacks.onStatus?.("offline"));
     });
   }
+
   function startMatch(seconds = 60) {
     if (!host || players.size < 2 || running) return false;
     running = true;
@@ -235,13 +284,16 @@ export function createMultiplayer(callbacks = {}) {
     broadcast();
     return true;
   }
+
   function sendSignal(targetId) {
     if (!running || !targetId || targetId === playerId) return false;
     if (host) return deliverSignal(playerId, targetId);
     return send(hostConnection, { type: "signal-request", targetId });
   }
+
   async function leave() {
     stopClock();
+    stopHeartbeat();
     if (host) {
       for (const connection of connections.values()) send(connection, { type: "room-closed" });
     }
@@ -258,12 +310,19 @@ export function createMultiplayer(callbacks = {}) {
     host = false;
     roomCode = "";
     playerId = "";
+    playerName = "";
+    loadout = { equipment: "pulse", ability: "surge" };
     running = false;
     endAt = 0;
+    rttMs = null;
     emitPlayers();
     callbacks.onStatus?.("offline");
   }
+
   function getSnapshot() { return snapshot(); }
-  function getIdentity() { return { host, roomCode, playerId, playerName }; }
-  return { createRoom, joinRoom, startMatch, sendSignal, leave, getSnapshot, getIdentity };
+  function getIdentity() { return { host, roomCode, playerId, playerName, loadout: { ...loadout } }; }
+  function getDiagnostics() {
+    return { state: host ? (connections.size ? "online" : "waiting") : (hostConnection?.open ? "online" : "offline"), rttMs, peers: host ? connections.size : (hostConnection?.open ? 1 : 0), host };
+  }
+  return { createRoom, joinRoom, startMatch, sendSignal, leave, getSnapshot, getIdentity, getDiagnostics };
 }
