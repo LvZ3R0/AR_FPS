@@ -1,40 +1,121 @@
 {
-  "brand": { "kicker": "LOCAL CAMERA · ONLINE MULTIPLAYER" },
-  "status": { "offline": "Offline", "connecting": "Connecting", "online": "Online", "error": "Connection error" },
-  "common": { "or": "OR", "copy": "Copy", "leave": "Leave", "home": "Home", "loading": "Loading" },
+  "brand": {
+    "kicker": "LOCAL CAMERA · ONLINE MULTIPLAYER"
+  },
+  "status": {
+    "offline": "Offline",
+    "connecting": "Connecting",
+    "online": "Online",
+    "error": "Connection error"
+  },
+  "common": {
+    "or": "OR",
+    "copy": "Copy",
+    "leave": "Leave",
+    "home": "Home",
+    "loading": "Loading"
+  },
   "lobby": {
     "title": "Share your space.\nConnect your signals.",
     "description": "A camera-backed AR multiplayer experience where friends exchange signals online.",
-    "nickname": "Player name", "create": "Create room", "join": "Join", "roomCode": "Room code",
+    "nickname": "Player name",
+    "create": "Create room",
+    "join": "Join",
+    "roomCode": "Room code",
     "hint": "Create a room or join with a code from a friend.",
-    "step1Title": "Connect", "step1Body": "Up to four players meet in a temporary room.",
-    "step2Title": "Look around", "step2Body": "The rear camera and local detection start after joining.",
-    "step3Title": "Exchange signals", "step3Body": "Send remote signals to friends and build your session record.",
+    "step1Title": "Connect",
+    "step1Body": "Up to four players meet in a temporary room.",
+    "step2Title": "Look around",
+    "step2Body": "The rear camera and local detection start after joining.",
+    "step3Title": "Exchange signals",
+    "step3Body": "Send remote signals to friends and build your session record.",
     "privacy": "Camera video stays on the device and is never sent through P2P.",
-    "invalidCode": "Enter a 6-character room code.", "nameRequired": "Enter a player name."
+    "invalidCode": "Enter a 6-character room code.",
+    "nameRequired": "Enter a player name."
   },
   "waiting": {
-    "kicker": "ROOM / READY CHECK", "title": "Preparing connection", "participants": "Participants",
-    "hostHint": "Friends will appear here when they join.", "guestHint": "Waiting for the room host.",
-    "start": "Start session", "connecting": "Connecting to room.", "copySuccess": "Room code copied.",
-    "copyFailed": "Copy failed. Share the code shown on screen.", "roomFull": "The room is full.", "closed": "Room connection ended."
+    "kicker": "ROOM / READY CHECK",
+    "title": "Preparing connection",
+    "participants": "Participants",
+    "hostHint": "Friends will appear here when they join.",
+    "guestHint": "Waiting for the room host.",
+    "start": "Start session",
+    "connecting": "Connecting to room.",
+    "copySuccess": "Room code copied.",
+    "copyFailed": "Copy failed. Share the code shown on screen.",
+    "roomFull": "The room is full.",
+    "closed": "Room connection ended."
   },
-  "camera": { "title": "Local camera", "starting": "Starting rear camera", "ready": "Rear camera connected", "denied": "Camera permission is required.", "unavailable": "Camera view is unavailable.", "unsupported": "This browser does not support camera access." },
+  "camera": {
+    "title": "Local camera",
+    "starting": "Starting rear camera",
+    "ready": "Rear camera connected",
+    "denied": "Camera permission is required.",
+    "unavailable": "Camera view is unavailable.",
+    "unsupported": "This browser does not support camera access."
+  },
   "detection": {
-    "loading": "Loading person detector", "ready": "Person detector ready", "failed": "Could not load person detector.",
-    "retry": "Retry detection", "people": "People nearby", "count": "{count} detected", "none": "No person detected", "localOnly": "Processed on this device"
+    "loading": "Loading person detector",
+    "ready": "Person detector ready",
+    "failed": "Could not load person detector.",
+    "retry": "Retry detection",
+    "people": "People nearby",
+    "count": "{count} detected",
+    "none": "No person detected",
+    "localOnly": "Processed on this device"
   },
   "game": {
-    "kicker": "FIELD / LIVE SESSION", "title": "Signal exchange", "remaining": "Time left",
-    "cameraLive": "CAMERA LIVE · LOCAL ONLY", "players": "Connected players",
+    "kicker": "FIELD / LIVE SESSION",
+    "title": "Signal exchange",
+    "remaining": "Time left",
+    "cameraLive": "CAMERA LIVE · LOCAL ONLY",
+    "players": "Connected players",
     "signalHint": "Choose a player to send a signal. Camera subjects are not linked to online identities.",
-    "statusLabel": "PLAYER SYSTEM", "energy": "Sync energy", "ready": "Ready to exchange signals.",
-    "sendSignal": "Send signal", "signalSent": "Signal sent.", "signalReceived": "Signal received from {name}.",
-    "selfTarget": "You cannot signal yourself.", "backToRoom": "Back to room", "leaveSession": "Leave session",
-    "sentCount": "Sent", "receivedCount": "Received"
+    "statusLabel": "PLAYER SYSTEM",
+    "energy": "Sync energy",
+    "ready": "Ready to exchange signals.",
+    "sendSignal": "Send signal",
+    "signalSent": "Signal sent.",
+    "signalReceived": "Signal received from {name}.",
+    "selfTarget": "You cannot signal yourself.",
+    "backToRoom": "Back to room",
+    "leaveSession": "Leave session",
+    "sentCount": "Sent",
+    "receivedCount": "Received",
+    "deviceTitle": "FIELD SIGNAL TERMINAL",
+    "deviceReady": "LINK READY"
   },
-  "result": { "kicker": "SESSION COMPLETE", "title": "Session complete", "description": "Signal exchange record for this round.", "again": "Back to room", "signals": "{count} signals" },
-  "player": { "host": "Host", "you": "You", "connected": "Connected", "waiting": "Waiting", "guest": "Player" },
-  "footer": { "note": "Camera video is never transmitted." },
-  "errors": { "peerUnavailable": "Could not load the online connection module.", "peerInit": "Could not initialize the room.", "network": "Check your network connection.", "camera": "Could not start the camera." }
+  "result": {
+    "kicker": "SESSION COMPLETE",
+    "title": "Session complete",
+    "description": "Signal exchange record for this round.",
+    "again": "Back to room",
+    "signals": "{count} signals"
+  },
+  "player": {
+    "host": "Host",
+    "you": "You",
+    "connected": "Connected",
+    "waiting": "Waiting",
+    "guest": "Player"
+  },
+  "footer": {
+    "note": "Camera video is never transmitted."
+  },
+  "errors": {
+    "peerUnavailable": "Could not load the online connection module.",
+    "peerInit": "Could not initialize the room.",
+    "network": "Check your network connection.",
+    "camera": "Could not start the camera."
+  },
+  "orientation": {
+    "title": "Rotate your device",
+    "description": "FIELDLINK is played in landscape orientation.",
+    "hint": "Check that rotation lock is turned off."
+  },
+  "fullscreen": {
+    "enter": "Fullscreen",
+    "enabled": "Immersive game mode enabled.",
+    "iosHint": "iPhone Safari limits page fullscreen. Add FIELDLINK to your Home Screen and launch it as an app to hide browser controls."
+  }
 }
