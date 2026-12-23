@@ -83,7 +83,7 @@ class FakePeer extends Emitter {
 
 const settle = () => new Promise(resolve => setTimeout(resolve, 10));
 
-test("host and guest join, receive room snapshots, and exchange signals both ways", async () => {
+test("host and guest join, share loadouts, and exchange signals both ways", async () => {
   FakePeer.instances.clear();
   const hostEvents = [];
   const guestEvents = [];
@@ -99,18 +99,27 @@ test("host and guest join, receive room snapshots, and exchange signals both way
   });
 
   try {
-    const room = await host.createRoom("HOST", { codeLength: 6, maxPlayers: 4, loadout: { equipment: "echo", ability: "overclock" } });
+    const room = await host.createRoom("HOST", {
+      codeLength: 6,
+      maxPlayers: 4,
+      loadout: { equipment: "echo", ability: "overclock" }
+    });
     assert.equal(room.roomCode.length, 6);
 
-    await guest.joinRoom(room.roomCode, "GUEST", { equipment: "anchor", ability: "reserve" });
+    await guest.joinRoom(room.roomCode, "GUEST", {
+      equipment: "anchor",
+      ability: "reserve"
+    });
     await settle();
 
     const hostState = host.getSnapshot();
     const guestState = guest.getSnapshot();
     assert.equal(hostState.players.length, 2, "host should list both players");
     assert.equal(guestState.players.length, 2, "guest should receive both players");
-    assert.equal(hostState.players.some(player => player.name === "GUEST"), true);\n    assert.equal(hostState.players.find(player => player.name === "HOST").equipment, "echo");\n    assert.equal(hostState.players.find(player => player.name === "GUEST").ability, "reserve");\n    assert.equal(guestState.players.find(player => player.name === "HOST").ability, "overclock");
-    assert.equal(guestState.players.some(player => player.name === "HOST"), true);
+    assert.equal(hostState.players.some(player => player.name === "GUEST"), true);
+    assert.equal(hostState.players.find(player => player.name === "HOST").equipment, "echo");
+    assert.equal(hostState.players.find(player => player.name === "GUEST").ability, "reserve");
+    assert.equal(guestState.players.find(player => player.name === "HOST").ability, "overclock");
 
     const guestId = hostState.players.find(player => player.name === "GUEST").id;
     assert.equal(host.startMatch(60), true);
