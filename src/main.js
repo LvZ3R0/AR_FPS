@@ -277,12 +277,7 @@ async function boot() {
     $("returnLobby").addEventListener("click", leaveToLobby);
     $("playAgain").addEventListener("click", resumeWaiting);
     $("retryDetection").addEventListener("click", retryDetection);
-    $("backToRoom").addEventListener("click", () => {
-      detector.stop();
-      showScreen("waiting");
-      camera.attach();
-      startDetectionFor("waitingVideo");
-    });
+    $("backToRoom").addEventListener("click", leaveToLobby);
     window.setInterval(updateTimer, 250);
     status("offline");
   } catch (error) {
