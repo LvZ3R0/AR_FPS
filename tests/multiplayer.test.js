@@ -99,17 +99,17 @@ test("host and guest join, receive room snapshots, and exchange signals both way
   });
 
   try {
-    const room = await host.createRoom("HOST", { codeLength: 6, maxPlayers: 4 });
+    const room = await host.createRoom("HOST", { codeLength: 6, maxPlayers: 4, loadout: { equipment: "echo", ability: "overclock" } });
     assert.equal(room.roomCode.length, 6);
 
-    await guest.joinRoom(room.roomCode, "GUEST");
+    await guest.joinRoom(room.roomCode, "GUEST", { equipment: "anchor", ability: "reserve" });
     await settle();
 
     const hostState = host.getSnapshot();
     const guestState = guest.getSnapshot();
     assert.equal(hostState.players.length, 2, "host should list both players");
     assert.equal(guestState.players.length, 2, "guest should receive both players");
-    assert.equal(hostState.players.some(player => player.name === "GUEST"), true);
+    assert.equal(hostState.players.some(player => player.name === "GUEST"), true);\n    assert.equal(hostState.players.find(player => player.name === "HOST").equipment, "echo");\n    assert.equal(hostState.players.find(player => player.name === "GUEST").ability, "reserve");\n    assert.equal(guestState.players.find(player => player.name === "HOST").ability, "overclock");
     assert.equal(guestState.players.some(player => player.name === "HOST"), true);
 
     const guestId = hostState.players.find(player => player.name === "GUEST").id;
