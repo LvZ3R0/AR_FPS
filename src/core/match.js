@@ -1,6 +1,6 @@
 export function createSignalEnergy(settings = {}, onChange = () => {}) {
-  const maximum = Number(settings.energyMax || 100);
-  const recovery = Number(settings.energyRecoveryPerSecond || 4);
+  const maximum = Number(settings.energyMax ?? 100);
+  const recovery = Number(settings.energyRecoveryPerSecond ?? 4);
   let energy = maximum;
   let lastUpdateAt = Date.now();
 
