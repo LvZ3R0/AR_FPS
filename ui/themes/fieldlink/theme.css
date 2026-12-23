@@ -217,7 +217,7 @@ body.is-game-screen .game-hud-bottom{flex:0 0 auto;margin-top:7px}
   body.is-game-screen .orientation-overlay{position:fixed;z-index:3000;inset:0;display:grid;place-items:center;padding:25px;background:#0d140f;color:var(--accent);font:600 13px "DM Mono",monospace;letter-spacing:.08em;text-align:center}
 }
 @media(orientation:landscape) and (max-height:520px){
-  body.is-game-screen .game-hud-bottom{grid-template-columns:1.1fr .85fr .85fr 1.25fr auto}
+  body.is-game-screen .game-hud-bottom{grid-template-columns:1.1fr .85fr .85fr 1.25fr auto;grid-template-areas:none}\n  body.is-game-screen .energy-module,body.is-game-screen .equipment-module,body.is-game-screen .ability-module,body.is-game-screen .squad-module,body.is-game-screen .leave-session-button{grid-area:auto}
   body.is-game-screen .hud-module{min-height:80px;padding:7px}
   body.is-game-screen .squad-module{min-height:80px;max-height:80px}
   body.is-game-screen .camera-stage{min-height:120px}
