@@ -147,6 +147,7 @@ function handleState(snapshot) {
     startEnergyTicker();
   }
   if (!nowRunning && previousRunning) {
+    exitGameDisplayMode();
     stopEnergyTicker();
     detector.stop();
     camera.stop();
