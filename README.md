@@ -84,3 +84,6 @@ Camera access requires HTTPS and the user's permission. GitHub Pages provides HT
 - Browsers that support the Fullscreen API can enter fullscreen from the in-game button. Orientation locking is attempted only when the browser exposes it.
 - iPhone Safari does not provide the standard arbitrary-element Fullscreen API or programmatic orientation lock. For an app-like, browser-chrome-free launch, add the site to the Home Screen; otherwise rotate the phone manually. The portrait prompt remains active as a fallback.
 - The game HUD uses a non-weapon signal terminal illustration; it is a visual status module, not a firearm or aiming control.
+
+
+The PWA manifest uses `display: standalone` for app-like launch. The `orientation` manifest key is intentionally omitted because iOS Safari does not honor it. The in-game UI detects portrait orientation and displays a rotate prompt instead.
