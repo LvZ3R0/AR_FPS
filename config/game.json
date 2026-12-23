@@ -1,6 +1,59 @@
 {
   "room": { "codeLength": 6, "maxPlayers": 4 },
-  "match": { "durationSeconds": 60 },
-  "signal": { "energyMax": 100, "energyCost": 8, "energyRecoveryPerSecond": 4, "cooldownMs": 900 },
-  "network": { "peerJsVersion": "1.5.5", "reconnectOnDisconnect": false }
+  "match": { "durationSeconds": 60, "trainingDurationSeconds": 90 },
+  "signal": { "energyMax": 100, "energyRecoveryPerSecond": 4 },
+  "loadout": {
+    "defaultEquipment": "pulse",
+    "defaultAbility": "surge",
+    "equipment": [
+      {
+        "id": "pulse",
+        "nameKey": "loadout.equipment.pulse.name",
+        "descriptionKey": "loadout.equipment.pulse.description",
+        "energyCost": 8,
+        "cooldownMs": 900
+      },
+      {
+        "id": "echo",
+        "nameKey": "loadout.equipment.echo.name",
+        "descriptionKey": "loadout.equipment.echo.description",
+        "energyCost": 6,
+        "cooldownMs": 1400
+      },
+      {
+        "id": "anchor",
+        "nameKey": "loadout.equipment.anchor.name",
+        "descriptionKey": "loadout.equipment.anchor.description",
+        "energyCost": 12,
+        "cooldownMs": 1800
+      }
+    ],
+    "abilities": [
+      {
+        "id": "surge",
+        "nameKey": "loadout.ability.surge.name",
+        "descriptionKey": "loadout.ability.surge.description",
+        "cooldownMs": 20000,
+        "effect": "restore",
+        "amount": 35
+      },
+      {
+        "id": "overclock",
+        "nameKey": "loadout.ability.overclock.name",
+        "descriptionKey": "loadout.ability.overclock.description",
+        "cooldownMs": 25000,
+        "effect": "discount",
+        "durationMs": 10000,
+        "multiplier": 0.5
+      },
+      {
+        "id": "reserve",
+        "nameKey": "loadout.ability.reserve.name",
+        "descriptionKey": "loadout.ability.reserve.description",
+        "cooldownMs": 28000,
+        "effect": "freePulse"
+      }
+    ]
+  },
+  "network": { "peerJsVersion": "1.5.5", "reconnectOnDisconnect": false, "heartbeatMs": 2500 }
 }
