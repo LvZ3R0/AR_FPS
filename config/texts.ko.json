@@ -1,0 +1,41 @@
+{
+  "brand": { "kicker": "LOCAL CAMERA · ONLINE MULTIPLAYER" },
+  "status": { "offline": "오프라인", "connecting": "연결 중", "online": "온라인", "error": "연결 오류" },
+  "common": { "or": "또는", "copy": "복사", "leave": "나가기", "home": "처음으로", "loading": "불러오는 중" },
+  "lobby": {
+    "title": "공간을 공유하고\n신호를 연결하세요.",
+    "description": "각자의 휴대폰 카메라로 주변 환경을 확인하고, 온라인으로 연결된 친구와 신호를 주고받는 AR 멀티플레이.",
+    "nickname": "플레이어 이름", "create": "새 방 만들기", "join": "참가", "roomCode": "친구의 방 코드",
+    "hint": "방을 만들거나 친구에게 받은 코드로 참가하세요.",
+    "step1Title": "방 연결", "step1Body": "최대 4명이 임시 방에서 만납니다.",
+    "step2Title": "주변 확인", "step2Body": "방에 들어가면 후면 카메라와 로컬 감지가 시작됩니다.",
+    "step3Title": "신호 교환", "step3Body": "친구에게 원거리 신호를 보내고 경기 기록을 쌓습니다.",
+    "privacy": "카메라 영상은 기기 안에서만 처리하며 P2P로 전송하지 않습니다.",
+    "invalidCode": "방 코드는 영문/숫자 6자리여야 합니다.", "nameRequired": "플레이어 이름을 입력하세요."
+  },
+  "waiting": {
+    "kicker": "ROOM / READY CHECK", "title": "연결 준비 중", "participants": "참가자",
+    "hostHint": "친구가 참가하면 여기에 표시됩니다.", "guestHint": "방장과 연결되기를 기다리는 중입니다.",
+    "start": "경기 시작", "connecting": "방에 연결하는 중입니다.", "copySuccess": "방 코드를 복사했습니다.",
+    "copyFailed": "코드를 자동 복사할 수 없습니다. 화면의 코드를 직접 전달하세요.",
+    "roomFull": "방이 가득 찼습니다.", "closed": "방 연결이 종료되었습니다."
+  },
+  "camera": { "title": "주변 카메라", "starting": "후면 카메라 연결 중", "ready": "후면 카메라 연결됨", "denied": "카메라 권한이 필요합니다.", "unavailable": "카메라 화면을 사용할 수 없습니다.", "unsupported": "이 브라우저는 카메라를 지원하지 않습니다." },
+  "detection": {
+    "loading": "사람 감지 모델 불러오는 중", "ready": "사람 감지 준비 완료", "failed": "사람 감지 모델을 불러오지 못했습니다.",
+    "retry": "감지 다시 시도", "people": "주변 사람", "count": "{count}명 감지", "none": "감지된 사람 없음", "localOnly": "기기 내부에서만 처리"
+  },
+  "game": {
+    "kicker": "FIELD / LIVE SESSION", "title": "신호 교환 경기", "remaining": "남은 시간",
+    "cameraLive": "CAMERA LIVE · LOCAL ONLY", "players": "연결된 플레이어",
+    "signalHint": "플레이어를 선택해 신호를 보낼 수 있습니다. 카메라 속 인물과 연결하지 않습니다.",
+    "statusLabel": "PLAYER SYSTEM", "energy": "동기화 에너지", "ready": "신호를 주고받을 준비가 완료됐습니다.",
+    "sendSignal": "신호 보내기", "signalSent": "신호를 보냈습니다.", "signalReceived": "{name}에게서 신호를 받았습니다.",
+    "selfTarget": "자기 자신에게는 신호를 보낼 수 없습니다.", "backToRoom": "대기실로",
+    "sentCount": "보낸 신호", "receivedCount": "받은 신호"
+  },
+  "result": { "kicker": "SESSION COMPLETE", "title": "경기 종료", "description": "이번 라운드의 신호 교환 기록입니다.", "again": "대기실로 돌아가기", "signals": "신호 {count}회" },
+  "player": { "host": "방장", "you": "나", "connected": "연결됨", "waiting": "접속 대기", "guest": "플레이어" },
+  "footer": { "note": "카메라 영상은 전송되지 않습니다." },
+  "errors": { "peerUnavailable": "온라인 연결 모듈을 불러오지 못했습니다.", "peerInit": "방 연결 초기화에 실패했습니다.", "network": "네트워크 연결을 확인하세요.", "camera": "카메라를 시작하지 못했습니다." }
+}
