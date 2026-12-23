@@ -106,8 +106,8 @@ h1 em{font-style:normal;color:var(--accent)}
 .game-actions{display:flex;align-items:center;gap:18px}
 .fullscreen-button{padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel-2);color:var(--text);font-size:11px;font-weight:700;cursor:pointer}
 .fullscreen-button:hover{border-color:var(--accent);color:var(--accent)}
-.signal-console{position:absolute;z-index:3;left:50%;bottom:12px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;min-width:230px;padding:8px 14px 8px 8px;border:1px solid #a8d9d033;border-radius:13px;background:#111c22e8;box-shadow:0 8px 28px #0008;backdrop-filter:blur(10px);pointer-events:none}
-.signal-console-art{width:72px;height:48px;object-fit:contain;flex:0 0 auto}
+.signal-console{position:absolute;z-index:3;left:50%;bottom:12px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;min-width:274px;padding:7px 13px 7px 7px;border:1px solid #a8d9d033;border-radius:13px;background:#111c22e8;box-shadow:0 8px 28px #0008;backdrop-filter:blur(10px);pointer-events:none}
+.signal-console-art{width:108px;height:62px;object-fit:contain;flex:0 0 auto}
 .signal-console-copy{display:flex;flex-direction:column;gap:5px;min-width:0}
 .signal-console-copy span{color:#9fb6b9;font:9px "DM Mono",monospace;letter-spacing:.1em}
 .signal-console-copy strong{color:var(--accent);font:600 11px "DM Mono",monospace;letter-spacing:.04em}
@@ -146,7 +146,7 @@ body.is-game-screen .energy-panel .button{min-height:34px;padding:0 10px;font-si
   body.is-game-screen .timer-block strong{font-size:21px}
   body.is-game-screen .game-lower-grid{flex-basis:110px;min-height:110px}
   body.is-game-screen .signal-console{bottom:8px;min-width:200px;padding:5px 10px 5px 5px}
-  body.is-game-screen .signal-console-art{width:58px;height:38px}
+  body.is-game-screen .signal-console-art{width:92px;height:54px}
 }
 @keyframes rotate-phone{from{transform:rotate(0deg)}to{transform:rotate(90deg)}}
 @media (display-mode:standalone){body.is-game-screen .app-shell{padding-top:env(safe-area-inset-top)}}
