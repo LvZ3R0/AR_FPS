@@ -1,42 +1,60 @@
 {
-  "brand": {
-    "kicker": "LOCAL CAMERA · ONLINE MULTIPLAYER"
-  },
-  "status": {
-    "offline": "Offline",
-    "connecting": "Connecting",
-    "online": "Online",
-    "error": "Connection error"
-  },
-  "common": {
-    "or": "OR",
-    "copy": "Copy",
-    "leave": "Leave",
-    "home": "Home",
-    "loading": "Loading"
-  },
+  "brand": { "build": "BUILD 0.3 / WEB" },
+  "status": { "offline": "Offline", "connecting": "Connecting", "online": "Online", "error": "Connection error" },
+  "common": { "or": "OR", "copy": "Copy", "leave": "Leave", "home": "Lobby", "loading": "Loading", "close": "Close" },
   "lobby": {
-    "title": "Share your space.\nConnect your signals.",
-    "description": "A camera-backed AR multiplayer experience where friends exchange signals online.",
+    "kicker": "FIELDLINK / OPERATIONS",
+    "title": "Enter the field.\nConnect your signals.",
+    "description": "Join friends in a camera-backed AR space and configure one device and one ability for each session.",
+    "system": "SYSTEM",
+    "players": "SQUAD CAPACITY",
+    "camera": "CAMERA MODE",
+    "connection": "CONNECTION",
     "nickname": "Player name",
     "create": "Create room",
     "join": "Join",
     "roomCode": "Room code",
     "hint": "Create a room or join with a code from a friend.",
-    "step1Title": "Connect",
-    "step1Body": "Up to four players meet in a temporary room.",
-    "step2Title": "Look around",
-    "step2Body": "The rear camera and local detection start after joining.",
-    "step3Title": "Exchange signals",
-    "step3Body": "Send remote signals to friends and build your session record.",
-    "privacy": "Camera video stays on the device and is never sent through P2P.",
+    "privacy": "Camera video is processed on-device and is never sent through P2P.",
     "invalidCode": "Enter a 6-character room code.",
     "nameRequired": "Enter a player name."
   },
+  "training": {
+    "tag": "LOCAL SIMULATION",
+    "title": "Solo training",
+    "description": "Test camera, detection, HUD, equipment and ability without another device.",
+    "start": "Start training",
+    "mode": "LOCAL TRAINING",
+    "node": "Training signal node",
+    "ready": "Training environment ready.",
+    "pulse": "Training signal sent.",
+    "score": "Training score {score} · {count} signals",
+    "result": "Training complete · {score} points / {count} signals"
+  },
+  "loadout": {
+    "title": "LOADOUT CONFIGURATION",
+    "equipment": {
+      "label": "Equipment slot · choose one",
+      "pulse": { "name": "Pulse Relay", "description": "Balanced signal device · 8 energy · 0.9s cooldown" },
+      "echo": { "name": "Echo Relay", "description": "Low-cost signal device · 6 energy · 1.4s cooldown" },
+      "anchor": { "name": "Anchor Relay", "description": "High-output signal device · 12 energy · 1.8s cooldown" }
+    },
+    "ability": {
+      "label": "Ability slot · choose one",
+      "surge": { "name": "Energy Surge", "description": "Restore 35 energy · 20s cooldown" },
+      "overclock": { "name": "Overclock", "description": "Reduce equipment energy cost by 50% for 10s · 25s cooldown" },
+      "reserve": { "name": "Free Charge", "description": "Next signal uses no energy · 28s cooldown" }
+    },
+    "note": "SESSION LOADOUT",
+    "selectedSummary": "Equipment {equipment} / Ability {ability}",
+    "activate": "ACTIVATE",
+    "ready": "READY",
+    "cooldown": "WAIT {seconds}s"
+  },
   "waiting": {
     "kicker": "ROOM / READY CHECK",
-    "title": "Preparing connection",
-    "participants": "Participants",
+    "title": "Ready up",
+    "participants": "Squad",
     "hostHint": "Friends will appear here when they join.",
     "guestHint": "Waiting for the room host.",
     "start": "Start session",
@@ -62,61 +80,51 @@
     "people": "People nearby",
     "count": "{count} detected",
     "none": "No person detected",
-    "localOnly": "Processed on this device"
+    "localOnly": "ON-DEVICE DETECTION"
   },
+  "network": { "link": "P2P LINK", "latency": "LATENCY", "waiting": "WAITING", "online": "CONNECTED", "offline": "OFFLINE", "measuring": "MEASURING" },
   "game": {
     "kicker": "FIELD / LIVE SESSION",
-    "title": "Signal exchange",
+    "title": "Signal arena",
     "remaining": "Time left",
     "cameraLive": "CAMERA LIVE · LOCAL ONLY",
     "players": "Connected players",
-    "signalHint": "Choose a player to send a signal. Camera subjects are not linked to online identities.",
-    "statusLabel": "PLAYER SYSTEM",
     "energy": "Sync energy",
-    "ready": "Ready to exchange signals.",
-    "sendSignal": "Send signal",
+    "ready": "Systems ready.",
+    "sendSignal": "SIGNAL",
     "signalSent": "Signal sent.",
     "signalReceived": "Signal received from {name}.",
     "selfTarget": "You cannot signal yourself.",
-    "backToRoom": "Back to room",
     "leaveSession": "Leave session",
     "sentCount": "Sent",
     "receivedCount": "Received",
-    "deviceTitle": "FIELD SIGNAL TERMINAL",
-    "deviceReady": "LINK READY",
-    "deviceOffline": "STANDBY",
-    "deviceConnecting": "CONNECTING",
-    "deviceIncoming": "SIGNAL RECEIVED",
-    "deviceTransmitted": "SIGNAL SENT"
+    "lowEnergy": "Not enough energy.",
+    "equipmentCooldown": "Equipment is recharging."
+  },
+  "scanner": {
+    "preview": "Sensor preview ↗",
+    "open": "SENSOR VIEW",
+    "title": "Sensor window preview",
+    "description": "A UI test pattern. It does not magnify the live camera or aim at people.",
+    "state": "MODULE STATE",
+    "note": "PREVIEW ONLY · NO TARGET TRACKING"
   },
   "result": {
     "kicker": "SESSION COMPLETE",
     "title": "Session complete",
-    "description": "Signal exchange record for this round.",
-    "again": "Back to room",
+    "description": "Session record.",
+    "again": "Play again",
+    "summary": "{count} signals · {score} points",
     "signals": "{count} signals"
   },
-  "player": {
-    "host": "Host",
-    "you": "You",
-    "connected": "Connected",
-    "waiting": "Waiting",
-    "guest": "Player"
-  },
-  "footer": {
-    "note": "Camera video is never transmitted."
-  },
+  "player": { "host": "Host", "you": "You", "connected": "Connected", "waiting": "Waiting", "guest": "Player", "training": "Local training node" },
   "errors": {
     "peerUnavailable": "Could not load the online connection module.",
     "peerInit": "Could not initialize the room.",
     "network": "Check your network connection.",
     "camera": "Could not start the camera."
   },
-  "orientation": {
-    "title": "Rotate your device",
-    "description": "FIELDLINK is played in landscape orientation.",
-    "hint": "Check that rotation lock is turned off."
-  },
+  "orientation": { "title": "Rotate your device", "description": "FIELDLINK is played in landscape orientation.", "hint": "Check that rotation lock is turned off." },
   "fullscreen": {
     "enter": "Fullscreen",
     "enabled": "Immersive game mode enabled.",
