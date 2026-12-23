@@ -10,6 +10,7 @@ export function createPersonDetection({ onStatus = () => {}, onCount = () => {} 
   let config = {};
   async function load(options = {}) {
     config = options;
+    if (detector) { onStatus("ready"); return true; }
     onStatus("loading");
     try {
       const { FilesetResolver, ObjectDetector } = await import("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm");
