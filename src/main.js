@@ -58,7 +58,8 @@ async function loadAndStartDetection(videoId) {
   const loaded = await detector.load(config.ui.personDetection);
   if (!loaded) return false;
   camera.attach();
-  startDetectionFor(videoId);
+  const activeScreen = document.querySelector('[data-screen="game"]:not([hidden])') ? "gameVideo" : videoId;
+  startDetectionFor(activeScreen);
   return true;
 }
 const camera = createCamera({ onStatus: setCameraStatus });
