@@ -6,14 +6,14 @@
   <meta name="theme-color" content="#101820">
   <meta name="description" content="FIELDLINK — 카메라 기반 AR 멀티플레이 신호 게임">
   <title>FIELDLINK</title>
-  <link rel="icon" href="/assets/icons/fieldlink-mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/ui/themes/fieldlink/theme.css">
+  <link rel="icon" href="assets/icons/fieldlink-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="ui/themes/fieldlink/theme.css">
 </head>
 <body>
   <main class="app-shell">
     <header class="site-header">
-      <a class="brand" href="/" aria-label="FIELDLINK 홈">
-        <img src="/assets/icons/fieldlink-mark.svg" alt="" width="30" height="30">
+      <a class="brand" href="./" aria-label="FIELDLINK 홈">
+        <img src="assets/icons/fieldlink-mark.svg" alt="" width="30" height="30">
         <span>FIELDLINK</span>
       </a>
       <div class="connection-state"><span class="status-dot" id="connectionDot"></span><span id="connectionText" data-i18n="status.offline">오프라인</span></div>
@@ -25,15 +25,12 @@
         <h1 data-i18n="lobby.title">공간을 공유하고<br><em>신호를 연결하세요.</em></h1>
         <p class="intro-description" data-i18n="lobby.description">각자의 휴대폰 카메라로 주변 환경을 확인하고, 온라인으로 연결된 친구와 신호를 주고받는 AR 멀티플레이.</p>
       </div>
-
       <div class="lobby-grid">
         <section class="panel account-panel">
           <p class="section-index">01 / PLAYER</p>
           <label class="field-label" for="nickname" data-i18n="lobby.nickname">플레이어 이름</label>
           <input id="nickname" class="text-input" maxlength="16" autocomplete="nickname" value="PLAYER">
-          <div class="button-stack">
-            <button id="createRoom" class="button button-primary" data-i18n="lobby.create">새 방 만들기</button>
-          </div>
+          <div class="button-stack"><button id="createRoom" class="button button-primary" data-i18n="lobby.create">새 방 만들기</button></div>
           <div class="separator"><span data-i18n="common.or">또는</span></div>
           <label class="field-label" for="roomCodeInput" data-i18n="lobby.roomCode">친구의 방 코드</label>
           <div class="join-row">
@@ -42,7 +39,6 @@
           </div>
           <p class="helper-text" id="lobbyMessage" role="status" data-i18n="lobby.hint">방을 만들거나 친구에게 받은 코드로 참가하세요.</p>
         </section>
-
         <aside class="panel info-panel">
           <p class="section-index">02 / HOW TO PLAY</p>
           <div class="info-item"><span class="info-number">01</span><div><strong data-i18n="lobby.step1Title">방 연결</strong><p data-i18n="lobby.step1Body">최대 4명이 임시 방에서 만납니다.</p></div></div>
@@ -116,9 +112,8 @@
       <section class="panel result-panel"><div id="resultPlayers" class="player-list"></div></section>
       <div class="result-actions"><button id="playAgain" class="button button-primary" data-i18n="result.again">대기실로 돌아가기</button><button id="returnLobby" class="button button-secondary" data-i18n="common.home">처음으로</button></div>
     </section>
-
     <footer class="site-footer"><span>FIELDLINK / PROTOTYPE</span><span data-i18n="footer.note">카메라 영상은 전송되지 않습니다.</span></footer>
   </main>
-  <script type="module" src="/src/main.js"></script>
+  <script type="module" src="src/main.js"></script>
 </body>
 </html>
