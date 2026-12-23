@@ -7,22 +7,16 @@
   "showEnergy": true,
   "camera": {
     "facingMode": "environment",
-    "width": {
-      "ideal": 1280
-    },
-    "height": {
-      "ideal": 720
-    },
-    "frameRate": {
-      "ideal": 24,
-      "max": 30
-    }
+    "width": { "ideal": 1280 },
+    "height": { "ideal": 720 },
+    "frameRate": { "ideal": 24, "max": 30 }
   },
   "personDetection": {
     "enabled": true,
-    "scoreThreshold": 0.55,
+    "scoreThreshold": 0.45,
     "maxResults": 8,
-    "intervalMs": 450
+    "intervalMs": 300,
+    "stableFrames": 2
   },
   "gameOrientation": "landscape",
   "fullscreen": {
