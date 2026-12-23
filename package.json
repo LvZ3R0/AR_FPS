@@ -3,6 +3,6 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "check": "node --check src/main.js && node --check src/config/load-config.js && node --check src/core/multiplayer.js && node --check src/core/match.js && node --check src/camera/camera.js && node --check src/camera/person-detection.js && node --check src/ui/render.js"
+    "check": "node --check src/main.js && node --check src/config/load-config.js && node --check src/core/multiplayer.js && node --check src/core/match.js && node --check src/camera/camera.js && node --check src/camera/person-detection.js && node --check src/ui/render.js && node --test tests/*.test.js"
   }
 }
