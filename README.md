@@ -76,3 +76,11 @@ Camera access requires HTTPS and the user's permission. GitHub Pages provides HT
 - This is an early prototype and has not yet been verified in a two-device iPhone session.
 - Person-presence detection is best-effort and depends on lighting, camera angle, distance, and device performance.
 - The model, MediaPipe WASM, and PeerJS are loaded from public CDNs.
+
+
+## Landscape and display mode
+
+- The match screen is landscape-first. In portrait orientation it shows a rotate-device prompt; the lobby remains portrait-friendly.
+- Browsers that support the Fullscreen API can enter fullscreen from the in-game button. Orientation locking is attempted only when the browser exposes it.
+- iPhone Safari does not provide the standard arbitrary-element Fullscreen API or programmatic orientation lock. For an app-like, browser-chrome-free launch, add the site to the Home Screen; otherwise rotate the phone manually. The portrait prompt remains active as a fallback.
+- The game HUD uses a non-weapon signal terminal illustration; it is a visual status module, not a firearm or aiming control.
