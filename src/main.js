@@ -445,6 +445,9 @@ async function createRoom() {
     await cameraTask;
   } catch (error) {
     await cameraTask;
+    await multiplayer.leave();
+    detector.stop();
+    camera.stop();
     showScreen("lobby");
     setMessage($("lobbyMessage"), error?.message || t("errors.peerInit"));
     status("error");
@@ -468,6 +471,9 @@ async function joinRoom() {
     await cameraTask;
   } catch (error) {
     await cameraTask;
+    await multiplayer.leave();
+    detector.stop();
+    camera.stop();
     showScreen("lobby");
     setMessage($("lobbyMessage"), error?.message || t("errors.network"));
     status("error");
@@ -519,6 +525,8 @@ async function boot() {
   try {
     config = await loadConfig();
     texts = config.texts;
+    if (config.assets.icons.brand) $("brandMark").src = config.assets.icons.brand;
+    if (config.assets.images.sensorCalibration) $("sensorCalibrationImage").src = config.assets.images.sensorCalibration;
     applyText(document, texts);
     document.documentElement.lang = config.ui.language === "en" ? "en" : "ko";
     selectedEquipmentId = config.game.loadout.defaultEquipment || "pulse";
