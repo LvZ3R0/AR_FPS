@@ -66,7 +66,7 @@ Run `npm run check` to parse-check all JavaScript modules. GitHub Actions also v
 
 ## GitHub Pages
 
-The included workflow deploys the repository root using GitHub Actions. In **Settings → Pages**, set **Source** to **GitHub Actions**. The site is publicly accessible, so do not add private keys, tokens, or personal information to this repository.
+The existing `static.yml` workflow deploys the repository root using GitHub Actions. In **Settings → Pages**, set **Source** to **GitHub Actions**. The site is publicly accessible, so do not add private keys, tokens, or personal information to this repository.
 
 Camera access requires HTTPS and the user's permission. GitHub Pages provides HTTPS. On iPhone, open the deployed page in Safari and allow camera access when prompted. The first model load requires an internet connection and may take a little time.
 
