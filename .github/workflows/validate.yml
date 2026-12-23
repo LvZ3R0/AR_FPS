@@ -1,0 +1,48 @@
+name: Validate FIELDLINK
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: npm run check
+      - name: Validate JSON configuration
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync } from "node:fs";
+          const files = [
+            "config/texts.ko.json",
+            "config/texts.en.json",
+            "config/ui.json",
+            "config/game.json",
+            "config/assets.json"
+          ];
+          for (const file of files) {
+            JSON.parse(readFileSync(file, "utf8"));
+            console.log("Valid JSON:", file);
+          }
+          NODE
+      - name: Check required application files
+        run: |
+          test -f index.html
+          test -f src/main.js
+          test -f src/core/multiplayer.js
+          test -f src/camera/person-detection.js
+          test -f ui/themes/fieldlink/theme.css
+          test -f assets/icons/fieldlink-mark.svg
