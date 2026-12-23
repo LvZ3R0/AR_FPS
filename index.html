@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#101820">
+  <meta name="theme-color" content="#101613">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="FIELDLINK">
   <link rel="manifest" href="manifest.webmanifest">
-  <meta name="description" content="FIELDLINK — 카메라 기반 AR 멀티플레이 신호 게임">
+  <meta name="description" content="FIELDLINK — camera-backed multiplayer signal arena">
   <title>FIELDLINK</title>
   <link rel="icon" href="assets/icons/fieldlink-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="ui/themes/fieldlink/theme.css">
@@ -16,51 +16,90 @@
 <body>
   <main class="app-shell">
     <header class="site-header">
-      <a class="brand" href="./" aria-label="FIELDLINK 홈">
-        <img src="assets/icons/fieldlink-mark.svg" alt="" width="30" height="30">
-        <span>FIELDLINK</span>
+      <a class="brand" href="./" aria-label="FIELDLINK home">
+        <img src="assets/icons/fieldlink-mark.svg" alt="" width="28" height="28">
+        <span>FIELDLINK</span><small>FIELD SYSTEM 01</small>
       </a>
-      <div class="connection-state"><span class="status-dot" id="connectionDot"></span><span id="connectionText" data-i18n="status.offline">오프라인</span></div>
+      <div class="header-status">
+        <span class="status-dot" id="connectionDot"></span>
+        <span id="connectionText" data-i18n="status.offline">오프라인</span>
+        <span class="header-divider"></span>
+        <span class="mono" data-i18n="brand.build">BUILD 0.3 / WEB</span>
+      </div>
     </header>
 
     <section class="screen lobby-screen" data-screen="lobby">
-      <div class="intro-copy">
-        <p class="eyebrow" data-i18n="brand.kicker">LOCAL CAMERA · ONLINE MULTIPLAYER</p>
-        <h1 data-i18n="lobby.title">공간을 공유하고<br><em>신호를 연결하세요.</em></h1>
-        <p class="intro-description" data-i18n="lobby.description">각자의 휴대폰 카메라로 주변 환경을 확인하고, 온라인으로 연결된 친구와 신호를 주고받는 AR 멀티플레이.</p>
+      <div class="lobby-hero">
+        <div class="hero-copy">
+          <p class="eyebrow" data-i18n="lobby.kicker">FIELDLINK / OPERATIONS</p>
+          <h1 data-i18n="lobby.title">필드에 접속하고<br>신호를 연결하세요.</h1>
+          <p class="intro-description" data-i18n="lobby.description">카메라 기반 AR 공간에서 친구와 연결하고, 장비와 어빌리티를 조합해 신호 임무를 수행합니다.</p>
+        </div>
+        <div class="hero-readout" aria-label="System overview">
+          <div class="readout-row"><span data-i18n="lobby.system">SYSTEM</span><strong><i class="mini-dot is-ready"></i> ONLINE READY</strong></div>
+          <div class="readout-row"><span data-i18n="lobby.players">SQUAD CAPACITY</span><strong>04 / PLAYERS</strong></div>
+          <div class="readout-row"><span data-i18n="lobby.camera">CAMERA MODE</span><strong>LOCAL · REAR</strong></div>
+          <div class="hero-grid-mark" aria-hidden="true"></div>
+        </div>
       </div>
-      <div class="lobby-grid">
-        <section class="panel account-panel">
-          <p class="section-index">01 / PLAYER</p>
+
+      <div class="lobby-workspace">
+        <section class="lobby-panel connect-panel">
+          <div class="panel-kicker"><span>01</span><span data-i18n="lobby.connection">CONNECTION</span></div>
           <label class="field-label" for="nickname" data-i18n="lobby.nickname">플레이어 이름</label>
           <input id="nickname" class="text-input" maxlength="16" autocomplete="nickname" value="PLAYER">
-          <div class="button-stack"><button id="createRoom" class="button button-primary" data-i18n="lobby.create">새 방 만들기</button></div>
-          <div class="separator"><span data-i18n="common.or">또는</span></div>
-          <label class="field-label" for="roomCodeInput" data-i18n="lobby.roomCode">친구의 방 코드</label>
+          <button id="createRoom" class="button button-primary button-wide" data-i18n="lobby.create">방 만들기</button>
+          <div class="separator"><span data-i18n="common.or">OR</span></div>
+          <label class="field-label" for="roomCodeInput" data-i18n="lobby.roomCode">ROOM CODE</label>
           <div class="join-row">
-            <input id="roomCodeInput" class="text-input code-input" maxlength="6" inputmode="text" autocomplete="off" placeholder="ABC123" aria-label="방 코드">
+            <input id="roomCodeInput" class="text-input code-input" maxlength="6" inputmode="text" autocomplete="off" placeholder="ABC123" aria-label="Room code">
             <button id="joinRoom" class="button button-secondary" data-i18n="lobby.join">참가</button>
           </div>
           <p class="helper-text" id="lobbyMessage" role="status" data-i18n="lobby.hint">방을 만들거나 친구에게 받은 코드로 참가하세요.</p>
+          <div class="training-entry">
+            <div><span class="training-tag" data-i18n="training.tag">LOCAL SIMULATION</span><strong data-i18n="training.title">1인 훈련 모드</strong><p data-i18n="training.description">다른 기기 없이 카메라, 감지, HUD, 장비와 어빌리티를 점검합니다.</p></div>
+            <button id="startTraining" class="button button-outline" data-i18n="training.start">훈련 시작</button>
+          </div>
         </section>
-        <aside class="panel info-panel">
-          <p class="section-index">02 / HOW TO PLAY</p>
-          <div class="info-item"><span class="info-number">01</span><div><strong data-i18n="lobby.step1Title">방 연결</strong><p data-i18n="lobby.step1Body">최대 4명이 임시 방에서 만납니다.</p></div></div>
-          <div class="info-item"><span class="info-number">02</span><div><strong data-i18n="lobby.step2Title">주변 확인</strong><p data-i18n="lobby.step2Body">방에 들어가면 후면 카메라와 로컬 감지가 시작됩니다.</p></div></div>
-          <div class="info-item"><span class="info-number">03</span><div><strong data-i18n="lobby.step3Title">신호 교환</strong><p data-i18n="lobby.step3Body">친구에게 원거리 신호를 보내고 경기 기록을 쌓습니다.</p></div></div>
-          <p class="privacy-note" data-i18n="lobby.privacy">카메라 영상은 기기 안에서만 처리하며 P2P로 전송하지 않습니다.</p>
-        </aside>
+
+        <section class="lobby-panel loadout-panel">
+          <div class="panel-kicker"><span>02</span><span data-i18n="loadout.title">LOADOUT CONFIGURATION</span></div>
+          <div class="loadout-slot">
+            <div class="slot-mark">A</div>
+            <label class="slot-fields">
+              <span class="field-label" data-i18n="loadout.equipment.label">장비 슬롯 · 1개 선택</span>
+              <select id="equipmentSelect" class="text-input"></select>
+              <small id="equipmentDescription" class="slot-description"></small>
+            </label>
+          </div>
+          <div class="loadout-slot">
+            <div class="slot-mark slot-mark-ability">B</div>
+            <label class="slot-fields">
+              <span class="field-label" data-i18n="loadout.ability.label">어빌리티 슬롯 · 1개 선택</span>
+              <select id="abilitySelect" class="text-input"></select>
+              <small id="abilityDescription" class="slot-description"></small>
+            </label>
+          </div>
+          <div class="loadout-bottom">
+            <span class="mono" data-i18n="loadout.note">LOADOUT SAVED FOR THIS SESSION</span>
+            <button id="previewScanner" class="text-button" data-i18n="scanner.preview">센서 창 미리보기 ↗</button>
+          </div>
+        </section>
+      </div>
+      <div class="lobby-footerline">
+        <span data-i18n="lobby.privacy">카메라 영상은 기기 내부에서만 처리되며 P2P로 전송되지 않습니다.</span>
+        <span class="mono">FIELDLINK / PROTOTYPE</span>
       </div>
     </section>
 
     <section class="screen room-screen" data-screen="waiting" hidden>
       <div class="screen-heading">
-        <div><p class="eyebrow" data-i18n="waiting.kicker">ROOM / READY CHECK</p><h1 data-i18n="waiting.title">연결 준비 중</h1></div>
+        <div><p class="eyebrow" data-i18n="waiting.kicker">ROOM / READY CHECK</p><h1 data-i18n="waiting.title">출전 준비</h1></div>
         <button class="text-button" id="leaveWaiting" data-i18n="common.leave">나가기</button>
       </div>
       <div class="room-layout">
-        <section class="panel camera-panel">
-          <div class="panel-heading"><span data-i18n="camera.title">주변 카메라</span><span class="small-status" id="cameraStatus">CAMERA STARTING</span></div>
+        <section class="lobby-panel room-camera-panel">
+          <div class="panel-kicker"><span>01</span><span data-i18n="camera.title">LOCAL CAMERA</span><strong class="small-status" id="cameraStatus">CAMERA STARTING</strong></div>
           <div class="camera-frame">
             <video id="waitingVideo" data-camera autoplay muted playsinline></video>
             <div class="camera-placeholder" id="waitingCameraPlaceholder"><span class="placeholder-symbol">⌁</span><span data-i18n="camera.starting">후면 카메라 연결 중</span></div>
@@ -69,77 +108,98 @@
             <span><i class="mini-dot" id="detectionDot"></i><span id="detectionStatus" data-i18n="detection.loading">사람 감지 모델 불러오는 중</span></span>
             <button class="subtle-button" id="retryDetection" data-i18n="detection.retry">감지 다시 시도</button>
           </div>
+          <div class="diagnostic-strip">
+            <span data-i18n="network.link">P2P LINK</span><strong id="roomNetworkStatus">WAITING</strong>
+            <span data-i18n="network.latency">LATENCY</span><strong id="roomNetworkRtt">— ms</strong>
+          </div>
         </section>
-        <section class="panel participants-panel">
-          <div class="panel-heading"><span data-i18n="waiting.participants">참가자</span><span class="count-label" id="playerCount">1 / 4</span></div>
+        <section class="lobby-panel participants-panel">
+          <div class="panel-kicker"><span>02</span><span data-i18n="waiting.participants">SQUAD</span><strong class="count-label" id="playerCount">1 / 4</strong></div>
           <div id="waitingPlayers" class="player-list"></div>
-          <div class="room-code-block"><span data-i18n="lobby.roomCode">방 코드</span><strong id="roomCodeDisplay">------</strong><button class="subtle-button" id="copyRoomCode" data-i18n="common.copy">복사</button></div>
+          <div class="room-code-block"><span data-i18n="lobby.roomCode">ROOM CODE</span><strong id="roomCodeDisplay">------</strong><button class="subtle-button" id="copyRoomCode" data-i18n="common.copy">복사</button></div>
           <p class="helper-text" id="waitingMessage" role="status" data-i18n="waiting.hostHint">친구가 참가하면 여기에 표시됩니다.</p>
           <button id="startMatch" class="button button-primary button-wide" data-i18n="waiting.start">경기 시작</button>
+          <p class="loadout-summary" id="roomLoadoutSummary"></p>
         </section>
       </div>
     </section>
 
     <section class="screen game-screen" data-screen="game" hidden>
       <div class="game-topbar">
-        <div><p class="eyebrow" data-i18n="game.kicker">FIELD / LIVE SESSION</p><strong data-i18n="game.title">신호 교환 경기</strong></div>
-        <div class="game-actions">
-          <button id="enterFullscreen" class="fullscreen-button" data-i18n="fullscreen.enter">화면 확장</button>
+        <div class="game-identity"><span class="eyebrow" data-i18n="game.kicker">FIELD / LIVE SESSION</span><strong id="sessionModeLabel" data-i18n="game.title">SIGNAL ARENA</strong></div>
+        <div class="game-top-metrics">
+          <div class="top-metric"><span data-i18n="network.link">P2P LINK</span><strong id="gameNetworkStatus">OFFLINE</strong></div>
+          <div class="top-metric"><span data-i18n="network.latency">LATENCY</span><strong id="gameNetworkRtt">— ms</strong></div>
           <div class="timer-block"><span data-i18n="game.remaining">남은 시간</span><strong id="matchTimer">01:00</strong></div>
+          <button id="enterFullscreen" class="fullscreen-button" data-i18n="fullscreen.enter">화면 확장</button>
         </div>
       </div>
+
       <section class="camera-stage">
         <video id="gameVideo" data-camera autoplay muted playsinline></video>
         <div class="camera-stage-overlay">
-          <div class="stage-tag"><span class="status-dot status-dot-live"></span><span data-i18n="game.cameraLive">CAMERA LIVE · LOCAL ONLY</span></div>
-          <div class="stage-bottom"><span data-i18n="detection.people">주변 사람</span><strong id="gamePersonCount">—</strong></div>
+          <div class="stage-topline"><span><i class="status-dot status-dot-live"></i><span data-i18n="game.cameraLive">CAMERA LIVE · LOCAL ONLY</span></span><span class="mono" id="gamePlayerIdentity">PLAYER / LOCAL</span></div>
+          <div class="stage-readout"><span data-i18n="detection.people">주변 사람</span><strong id="gamePersonCount">—</strong><span class="mono" data-i18n="detection.localOnly">ON-DEVICE DETECTION</span></div>
         </div>
         <div class="camera-stage-placeholder" id="gameCameraPlaceholder" data-i18n="camera.unavailable">카메라 화면을 사용할 수 없습니다.</div>
-        <div class="signal-console" aria-label="Signal terminal">
-          <img src="assets/images/signal-terminal.svg" alt="" class="signal-console-art">
-          <div class="signal-console-copy">
-            <span data-i18n="game.deviceTitle">FIELD SIGNAL TERMINAL</span>
-            <strong id="deviceStatus" data-i18n="game.deviceReady">LINK READY</strong>
-          </div>
-          <div class="signal-console-indicator"><span></span><span></span><span></span></div>
-        </div>
-
+        <div class="arena-corner arena-corner-tl"></div><div class="arena-corner arena-corner-tr"></div>
+        <div class="arena-corner arena-corner-bl"></div><div class="arena-corner arena-corner-br"></div>
+        <button id="toggleScanner" class="scanner-toggle" data-i18n="scanner.open">SENSOR VIEW</button>
       </section>
-      <div class="orientation-overlay" role="status" aria-live="polite">
-          <svg class="orientation-phone" viewBox="0 0 140 96" aria-hidden="true">
-            <rect x="48" y="5" width="44" height="86" rx="9" fill="none" stroke="currentColor" stroke-width="3"/>
-            <path d="M63 13h14M66 82h8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-            <path d="M24 48a46 46 0 0 1 19-36M24 48l-1-16m1 16 15-5M116 48a46 46 0 0 1-19 36m19-36 1 16m-1-16-15 5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <strong data-i18n="orientation.title">화면을 가로로 돌려주세요</strong>
-          <p data-i18n="orientation.description">FIELDLINK 게임은 가로 화면으로 플레이합니다.</p>
-          <span data-i18n="orientation.hint">기기의 자동 회전 설정을 확인하세요.</span>
-        </div>
-      <div class="game-lower-grid">
-        <section class="panel signal-panel">
-          <div class="panel-heading"><span data-i18n="game.players">연결된 플레이어</span><span class="count-label" id="gamePlayerCount">1 / 4</span></div>
-          <div id="gamePlayers" class="player-list"></div>
-          <p class="helper-text" data-i18n="game.signalHint">플레이어를 선택해 신호를 보낼 수 있습니다. 카메라 속 인물과 연결하지 않습니다.</p>
-        </section>
-        <section class="panel energy-panel">
-          <p class="section-index" data-i18n="game.statusLabel">PLAYER SYSTEM</p>
-          <div class="energy-heading"><span data-i18n="game.energy">동기화 에너지</span><strong id="energyValue">100%</strong></div>
+
+      <div class="game-hud-bottom">
+        <section class="hud-module energy-module">
+          <div class="module-heading"><span data-i18n="game.energy">SYNC ENERGY</span><strong id="energyValue">100%</strong></div>
           <div class="energy-track"><div id="energyFill" class="energy-fill"></div></div>
-          <p class="signal-feedback" id="signalFeedback" role="status" data-i18n="game.ready">신호를 주고받을 준비가 완료됐습니다.</p>
-          <button id="backToRoom" class="button button-secondary button-wide" data-i18n="game.leaveSession">세션 나가기</button>
+          <p id="signalFeedback" class="signal-feedback" role="status" data-i18n="game.ready">시스템 준비 완료.</p>
         </section>
+        <section class="hud-module equipment-module">
+          <div class="module-index">A / EQUIPMENT</div>
+          <strong id="gameEquipmentName">PULSE RELAY</strong>
+          <small id="gameEquipmentDescription"></small>
+          <span id="equipmentCooldown" class="module-cooldown">READY</span>
+        </section>
+        <section class="hud-module ability-module">
+          <div class="module-index">B / ABILITY</div>
+          <strong id="gameAbilityName">ENERGY SURGE</strong>
+          <small id="gameAbilityDescription"></small>
+          <button id="useAbility" class="button button-ability" data-i18n="loadout.activate">ACTIVATE</button>
+          <span id="abilityCooldown" class="module-cooldown">READY</span>
+        </section>
+        <section class="hud-module squad-module">
+          <div class="module-heading"><span data-i18n="game.players">CONNECTED PLAYERS</span><strong id="gamePlayerCount">1 / 4</strong></div>
+          <div id="gamePlayers" class="player-list"></div>
+        </section>
+        <button id="backToRoom" class="leave-session-button" data-i18n="game.leaveSession">세션 나가기</button>
       </div>
     </section>
 
     <section class="screen result-screen" data-screen="result" hidden>
       <p class="eyebrow" data-i18n="result.kicker">SESSION COMPLETE</p>
-      <h1 data-i18n="result.title">경기 종료</h1>
-      <p class="intro-description" data-i18n="result.description">이번 라운드의 신호 교환 기록입니다.</p>
-      <section class="panel result-panel"><div id="resultPlayers" class="player-list"></div></section>
-      <div class="result-actions"><button id="playAgain" class="button button-primary" data-i18n="result.again">대기실로 돌아가기</button><button id="returnLobby" class="button button-secondary" data-i18n="common.home">처음으로</button></div>
+      <h1 id="resultTitle" data-i18n="result.title">세션 종료</h1>
+      <p id="resultDescription" class="intro-description" data-i18n="result.description">이번 라운드의 기록입니다.</p>
+      <div id="resultSummary" class="result-summary"></div>
+      <section class="lobby-panel result-panel"><div id="resultPlayers" class="player-list"></div></section>
+      <div class="result-actions"><button id="playAgain" class="button button-primary" data-i18n="result.again">다시 플레이</button><button id="returnLobby" class="button button-secondary" data-i18n="common.home">로비</button></div>
     </section>
-    <footer class="site-footer"><span>FIELDLINK / PROTOTYPE</span><span data-i18n="footer.note">카메라 영상은 전송되지 않습니다.</span></footer>
   </main>
+
+  <div class="scanner-overlay" id="scannerOverlay" hidden>
+    <div class="scanner-window" role="dialog" aria-modal="true" aria-labelledby="scannerTitle">
+      <div class="scanner-window-heading"><span class="eyebrow">FIELDLINK / SENSOR MODULE</span><button id="closeScanner" class="text-button" data-i18n="common.close">닫기</button></div>
+      <h2 id="scannerTitle" data-i18n="scanner.title">센서 창 미리보기</h2>
+      <p data-i18n="scanner.description">실제 카메라를 확대하거나 사람을 조준하지 않는 UI 테스트 패턴입니다.</p>
+      <div class="sensor-viewport" aria-label="Abstract sensor calibration pattern">
+        <div class="sensor-rings"><span></span><span></span><span></span><i></i></div>
+        <div class="sensor-sweep"></div>
+        <div class="sensor-marker"></div>
+        <div class="sensor-coordinates sensor-coordinates-a">X 04.28 / Y 19.60</div>
+        <div class="sensor-coordinates sensor-coordinates-b">LOCAL / TEST PATTERN</div>
+        <div class="sensor-ticks"></div>
+      </div>
+      <div class="sensor-readout"><span data-i18n="scanner.state">MODULE STATE</span><strong>CALIBRATION / OK</strong><span data-i18n="scanner.note">PREVIEW ONLY · NO TARGET TRACKING</span></div>
+    </div>
+  </div>
   <script type="module" src="src/main.js"></script>
 </body>
 </html>
