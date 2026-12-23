@@ -1,4 +1,4 @@
-name: Deploy GLYPH TAG to GitHub Pages
+name: Deploy FIELDLINK to GitHub Pages
 
 on:
   push:
