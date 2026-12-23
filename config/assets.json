@@ -1,9 +1,9 @@
 {
   "icons": {
-    "brand": "/assets/icons/fieldlink-mark.svg",
-    "player": "/assets/icons/player.svg",
-    "signal": "/assets/icons/signal.svg",
-    "energy": "/assets/icons/energy.svg"
+    "brand": "assets/icons/fieldlink-mark.svg",
+    "player": "assets/icons/player.svg",
+    "signal": "assets/icons/signal.svg",
+    "energy": "assets/icons/energy.svg"
   },
   "images": {},
   "textures": {},
