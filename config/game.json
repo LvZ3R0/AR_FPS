@@ -1,0 +1,6 @@
+{
+  "room": { "codeLength": 6, "maxPlayers": 4 },
+  "match": { "durationSeconds": 60 },
+  "signal": { "energyMax": 100, "energyCost": 8, "energyRecoveryPerSecond": 4, "cooldownMs": 900 },
+  "network": { "peerJsVersion": "1.5.5", "reconnectOnDisconnect": false }
+}
