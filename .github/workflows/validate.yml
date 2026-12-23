@@ -20,7 +20,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Check JavaScript syntax
+      - name: Check JavaScript syntax and tests
         run: npm run check
       - name: Validate JSON configuration
         run: |
@@ -45,4 +45,5 @@ jobs:
           test -f src/core/multiplayer.js
           test -f src/camera/person-detection.js
           test -f ui/themes/fieldlink/theme.css
-          test -f assets/icons/fieldlink-mark.svg\n          test -f assets/images/sensor-calibration.svg
+          test -f assets/icons/fieldlink-mark.svg
+          test -f assets/images/sensor-calibration.svg
