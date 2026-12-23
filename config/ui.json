@@ -1,0 +1,20 @@
+{
+  "theme": "fieldlink",
+  "language": "ko",
+  "showPersonCount": true,
+  "showPlayerNames": true,
+  "showSignalCounts": true,
+  "showEnergy": true,
+  "camera": {
+    "facingMode": "environment",
+    "width": { "ideal": 1280 },
+    "height": { "ideal": 720 },
+    "frameRate": { "ideal": 24, "max": 30 }
+  },
+  "personDetection": {
+    "enabled": true,
+    "scoreThreshold": 0.55,
+    "maxResults": 8,
+    "intervalMs": 450
+  }
+}
