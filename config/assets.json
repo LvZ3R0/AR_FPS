@@ -5,7 +5,10 @@
     "signal": "assets/icons/signal.svg",
     "energy": "assets/icons/energy.svg"
   },
-  "images": {},
+  "images": {
+    "sensorCalibration": "assets/images/sensor-calibration.svg",
+    "signalTerminal": "assets/images/signal-terminal.svg"
+  },
   "textures": {},
   "animations": {},
   "sounds": {}
